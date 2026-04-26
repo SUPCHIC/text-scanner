@@ -1,0 +1,8 @@
+test_front/
+
+
+db/dbServer.exe
+cloud/cloudServer.exe                                                                                                                                                                                                                    
+web/apiServer.exe 
+
+*.toml

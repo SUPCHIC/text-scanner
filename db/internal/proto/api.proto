@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "./pb";
+
+message LoadFileRequest {
+    string file = 1;
+}
+
+message LoadFileResponse {
+    int32 id = 1;
+}
+
+message IssueFileRequest {
+    int32 id = 1;
+}
+
+message IssueFileResponse {
+    string file = 1;
+}
+
+service FileService {
+    rpc LoadFile(LoadFileRequest) returns (LoadFileResponse);
+    rpc IssueFile(IssueFileRequest) returns (IssueFileResponse);
+}

@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package pb;
+
+option go_package = "./pb";
+
+message LoadFileRequest {
+    string file = 1;
+}
+
+message LoadFileResponse {
+    int32 id = 1;
+}
+
+message IssueFileRequest {
+    int32 id = 1;
+}
+
+message IssueFileResponse {
+    string file = 1;
+}
+
+message RegisterFileRequest {
+    int32 id = 1;
+}
+
+message RegisterFileResponse {}
+
+message GetAnalysRequest {
+    int32 id = 1;
+}
+
+message SimilarityResult {
+    int32 compared_id = 1;
+    double similarity = 2;
+    string image_path = 3;
+}
+
+message GetAnalysResponse {
+    repeated SimilarityResult results = 1;
+}
+
+message GetWordCloudRequest {
+    int32 id = 1;
+}
+
+message GetWordCloudResponse {
+    bytes image = 1;
+}
+
+service FileService {
+    rpc LoadFile(LoadFileRequest) returns (LoadFileResponse);
+    rpc IssueFile(IssueFileRequest) returns (IssueFileResponse);
+}
+
+service CloudService {
+    rpc RegisterFile(RegisterFileRequest) returns (RegisterFileResponse);
+    rpc GetAnalys(GetAnalysRequest) returns (GetAnalysResponse);
+    rpc GetWordCloud(GetWordCloudRequest) returns (GetWordCloudResponse);
+}
